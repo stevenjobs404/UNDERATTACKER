@@ -1,0 +1,13 @@
+{
+  "name": "UNDERATTACKER",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [5800],
+  "portsAttributes": {
+    "5800": {
+      "label": "Firefox (noVNC)",
+      "onAutoForward": "openBrowser",
+      "visibility": "public"
+    }
+  },
+  "postStartCommand": "docker compose up -d"
+}

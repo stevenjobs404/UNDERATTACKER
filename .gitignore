@@ -1,0 +1,10 @@
+# Firefox profile/cookies/cache — keep out of git
+firefox-config/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/

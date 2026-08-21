@@ -1,0 +1,20 @@
+services:
+  firefox:
+    image: jlesage/firefox:latest
+    container_name: firefox
+    # Single port: noVNC web UI + websockify (WebSocket) all on 5800.
+    # Codespaces forwards TCP only, so one port is all we need.
+    ports:
+      - "5800:5800"
+    environment:
+      - TZ=Etc/UTC
+      # Resolution: lower = less CPU to render+encode (faster), higher = sharper.
+      # Current: 1280x720.  Alt "fast" mode: 1024x768.
+      - DISPLAY_WIDTH=1280
+      - DISPLAY_HEIGHT=720
+      - KEEP_APP_RUNNING=1
+      - VNC_PASSWORD=F0xVnc71
+    volumes:
+      - ./firefox-config:/config
+    shm_size: "1gb"
+    restart: unless-stopped
